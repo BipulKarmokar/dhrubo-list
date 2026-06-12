@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mount Adora Hospital - Directory</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #1e293b; min-height: 100vh; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+header { background: linear-gradient(to bottom, #f0f7ff, #fff); border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; border-top: 3px solid #2563eb; }
+header .container { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+header h1 { font-size: 17px; font-weight: 700; color: #0f172a; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+header h1 svg { flex-shrink: 0; }
+.header-info { font-size: 11px; color: #64748b; font-weight: 400; }
+
+.tabs { display: flex; gap: 4px; background: #f1f5f9; border-radius: 8px; padding: 3px; }
+.tab { padding: 7px 18px; border: none; background: none; border-radius: 6px; font-size: 14px; font-weight: 500; color: #64748b; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.tab.active { background: #fff; color: #2563eb; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.tab:hover:not(.active) { color: #334155; }
+
+.toolbar { display: flex; gap: 8px; margin: 10px 0; align-items: center; }
+.search-wrap { flex: 1; position: relative; min-width: 0; }
+.search-wrap input { width: 100%; padding: 11px 52px 11px 36px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 15px; background: #fff; outline: none; transition: border-color .15s; }
+.search-wrap input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.search-wrap::before { content: '\1F50D'; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; pointer-events: none; }
+.search-wrap input::placeholder { color: #94a3b8; }
+
+.count { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: #94a3b8; pointer-events: none; white-space: nowrap; background: linear-gradient(to right, transparent, #fff 6px); padding-left: 8px; }
+
+.btn { padding: 9px 14px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 8px; }
+.btn-ghost { background: none; color: #64748b; padding: 6px 8px; }
+.btn-ghost:hover { color: #1e293b; background: #f1f5f9; }
+.btn-danger { background: #fee2e2; color: #dc2626; }
+.btn-danger:hover { background: #fecaca; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; padding-bottom: 48px; }
+
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; cursor: pointer; transition: all .15s; position: relative; }
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); border-color: #cbd5e1; transform: translateY(-1px); }
+.card-name { font-size: 15px; font-weight: 600; color: #0f172a; line-height: 1.3; padding-right: 28px; }
+.card-dept { font-size: 13px; color: #64748b; margin-top: 3px; }
+.card-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+.badge-room { background: #dbeafe; color: #1e40af; }
+.badge-floor { background: #f0fdf4; color: #166534; }
+.badge-serial { background: #fef3c7; color: #92400e; }
+.card-edit { position: absolute; top: 12px; right: 12px; background: none; border: none; cursor: pointer; font-size: 14px; opacity: .4; padding: 4px; line-height: 1; }
+.card-edit:hover { opacity: .8; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeIn .15s; }
+.modal { background: #fff; border-radius: 14px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.15); animation: slideUp .2s; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; background: #fff; z-index: 1; }
+.modal-header h2 { font-size: 17px; font-weight: 700; }
+.close-btn { width: 32px; height: 32px; border: none; background: #f1f5f9; border-radius: 8px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #64748b; }
+.close-btn:hover { background: #e2e8f0; color: #1e293b; }
+.modal-body { padding: 20px; }
+.modal-body label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 4px; margin-top: 14px; }
+.modal-body label:first-child { margin-top: 0; }
+.modal-body input { width: 100%; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; outline: none; margin-bottom: 2px; }
+.modal-body input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+.detail-row { display: flex; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+.detail-row:last-child { border-bottom: none; }
+.detail-label { font-size: 13px; color: #64748b; width: 120px; flex-shrink: 0; font-weight: 500; }
+.detail-value { font-size: 14px; color: #0f172a; font-weight: 500; }
+
+.empty { text-align: center; padding: 48px 20px; color: #94a3b8; font-size: 14px; }
+.loading { text-align: center; padding: 32px 20px; color: #94a3b8; font-size: 14px; }
+
+.badge-serial a { color: inherit; text-decoration: none; }
+.badge-serial a:hover { text-decoration: underline; }
+
+.detail-tel { display: inline-flex; align-items: center; gap: 4px; color: #2563eb; text-decoration: none; font-weight: 500; }
+.detail-tel:hover { text-decoration: underline; }
+
+.fab { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; border: none; background: #2563eb; color: #fff; font-size: 28px; font-weight: 300; cursor: pointer; box-shadow: 0 4px 16px rgba(37,99,235,.35); z-index: 50; display: flex; align-items: center; justify-content: center; transition: all .2s; line-height: 1; padding: 0 0 2px 0; }
+.fab:hover { background: #1d4ed8; box-shadow: 0 6px 20px rgba(37,99,235,.45); transform: scale(1.05); }
+.fab:active { transform: scale(0.95); }
+
+.hidden { display: none !important; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+@media (max-width: 600px) {
+  header h1 { font-size: 15px; width: 100%; }
+  header .container { padding-top: 8px; padding-bottom: 8px; gap: 6px; }
+  .tabs { width: 100%; }
+  .tab { flex: 1; text-align: center; padding: 9px 12px; font-size: 14px; }
+  .toolbar { margin: 8px 0; }
+  .search-wrap input { font-size: 14px; padding: 10px 46px 10px 34px; }
+  .grid { grid-template-columns: 1fr; gap: 8px; padding-bottom: 80px; }
+  .card { padding: 12px; }
+  .card-name { font-size: 14px; }
+  .modal { margin: 0; border-radius: 14px 14px 0 0; max-height: 85vh; align-self: flex-end; }
+  .fab { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h0"/><path d="M15 7h0"/><path d="M9 11h0"/><path d="M15 11h0"/><path d="M9 15h6"/><path d="M12 3v4"/></svg>
+      <span>Mount Adora Hospital<br><span class="header-info">Akhalia, Sylhet</span></span>
+    </h1>
+    <div class="tabs">
+      <button class="tab active" data-tab="doctors">Doctors</button>
+      <button class="tab" data-tab="tests">Tests</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding-top:8px">
+
+  <div class="loading hidden" id="loading">Loading...</div>
+
+  <div id="view-doctors" class="hidden">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="doc-search" placeholder="Search by name or department..." autocomplete="off">
+        <span class="count" id="doc-count"></span>
+      </div>
+    </div>
+    <div class="grid" id="doc-grid"></div>
+    <div class="empty hidden" id="doc-empty">No doctors found</div>
+  </div>
+
+  <div id="view-tests" class="hidden">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input type="text" id="test-search" placeholder="Search test by name..." autocomplete="off">
+        <span class="count" id="test-count"></span>
+      </div>
+    </div>
+    <div class="grid" id="test-grid"></div>
+    <div class="empty hidden" id="test-empty">No tests found</div>
+  </div>
+
+</main>
+
+<div class="modal-overlay hidden" id="detail-overlay">
+  <div class="modal" id="detail-modal"></div>
+</div>
+
+<div class="modal-overlay hidden" id="form-overlay">
+  <div class="modal" id="form-modal"></div>
+</div>
+
+<button class="fab" id="fab-add" title="Add new entry">+</button>
+
+<script>
+const API = '/api';
+
+let doctors = [], tests = [];
+let activeTab = 'doctors';
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+
+async function fetchData() {
+  const loading = $('#loading');
+  const view = $('#view-doctors');
+  loading.classList.remove('hidden');
+  view.classList.add('hidden');
+
+  let ok = false;
+  try {
+    const [dRes, tRes] = await Promise.all([
+      fetch(API + '/doctors'),
+      fetch(API + '/tests')
+    ]);
+    if (dRes.ok && tRes.ok) {
+      doctors = await dRes.json();
+      tests = await tRes.json();
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) {
+    try {
+      const [dRes, tRes] = await Promise.all([
+        fetch('data/doctors.json'),
+        fetch('data/tests.json')
+      ]);
+      doctors = await dRes.json();
+      tests = await tRes.json();
+    } catch (e2) {
+      doctors = [];
+      tests = [];
+    }
+  }
+
+  loading.classList.add('hidden');
+  view.classList.remove('hidden');
+  render();
+}
+
+function search(items, q) {
+  if (!q) return items;
+  const lower = q.toLowerCase();
+  return items.filter(item =>
+    item.name.toLowerCase().includes(lower) ||
+    (item.department && item.department.toLowerCase().includes(lower))
+  );
+}
+
+function render() {
+  if (activeTab === 'doctors') renderDoctors();
+  else renderTests();
+}
+
+function renderDoctors() {
+  const q = $('#doc-search').value;
+  const filtered = search(doctors, q);
+  const grid = $('#doc-grid');
+  const empty = $('#doc-empty');
+  const count = $('#doc-count');
+
+  count.textContent = filtered.length ? filtered.length + ' docs' : '0';
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = filtered.map(d => {
+    return `
+      <div class="card" data-id="${d.id}">
+        <button class="card-edit edit-doc" data-id="${d.id}" title="Edit">✏️</button>
+        <div class="card-name">${esc(d.name)}</div>
+        <div class="card-dept">${esc(d.department)}</div>
+        <div class="card-meta">
+          ${d.roomNo ? `<span class="badge badge-room">Room ${esc(d.roomNo)}</span>` : ''}
+          ${d.floor ? `<span class="badge badge-floor">Floor ${esc(d.floor)}</span>` : ''}
+          ${(d.serials || []).map(s => serialBadge(s)).join('')}
+        </div>
+      </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.edit-doc')) return;
+      showDetail(card.dataset.id);
+    });
+  });
+  grid.querySelectorAll('.edit-doc').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showForm('doctor', btn.dataset.id);
+    });
+  });
+}
+
+function renderTests() {
+  const q = $('#test-search').value;
+  const filtered = search(tests, q);
+  const grid = $('#test-grid');
+  const empty = $('#test-empty');
+  const count = $('#test-count');
+
+  count.textContent = filtered.length ? filtered.length + ' tests' : '0';
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = filtered.map(t => `
+    <div class="card">
+      <button class="card-edit edit-test" data-id="${t.id}" title="Edit">✏️</button>
+      <div class="card-name">${esc(t.name)}</div>
+      <div class="card-meta">
+        ${t.roomNo ? `<span class="badge badge-room">Room ${esc(t.roomNo)}</span>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.edit-test').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showForm('test', btn.dataset.id);
+    });
+  });
+}
+
+function showDetail(id) {
+  const d = doctors.find(d => d.id === id);
+  if (!d) return;
+  const overlay = $('#detail-overlay');
+  const modal = $('#detail-modal');
+  modal.innerHTML = `
+    <div class="modal-header">
+      <h2>${esc(d.name)}</h2>
+      <button class="close-btn" id="close-detail">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-row"><span class="detail-label">Department</span><span class="detail-value">${esc(d.department)}</span></div>
+      <div class="detail-row"><span class="detail-label">Room No</span><span class="detail-value">${esc(d.roomNo || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Floor</span><span class="detail-value">${esc(d.floor || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Lift</span><span class="detail-value">${esc(d.lift || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Serial</span><span class="detail-value">${formatSerials(d.serials)}</span></div>
+      <div class="detail-row"><span class="detail-label">Call Time</span><span class="detail-value">${esc(d.callTime || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Chamber Time</span><span class="detail-value">${esc(d.chamberTime || '—')}</span></div>
+      <div style="margin-top:16px; display:flex; gap:8px;">
+        <button class="btn btn-primary btn-sm" id="edit-from-detail">Edit</button>
+        <button class="btn btn-danger btn-sm" id="delete-from-detail">Delete</button>
+      </div>
+    </div>`;
+  overlay.classList.remove('hidden');
+  $('#close-detail').onclick = () => overlay.classList.add('hidden');
+  $('#edit-from-detail').onclick = () => { overlay.classList.add('hidden'); showForm('doctor', id); };
+  $('#delete-from-detail').onclick = async () => { if (confirm('Delete this doctor?')) { await deleteDoctor(id); overlay.classList.add('hidden'); } };
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.add('hidden'); };
+}
+
+function showForm(type, id) {
+  const overlay = $('#form-overlay');
+  const modal = $('#form-modal');
+  const isEdit = !!id;
+  let item = {};
+  if (isEdit) {
+    item = type === 'doctor' ? doctors.find(d => d.id === id) : tests.find(t => t.id === id);
+    if (!item) return;
+  }
+
+  if (type === 'doctor') {
+    modal.innerHTML = `
+      <div class="modal-header">
+        <h2>${isEdit ? 'Edit Doctor' : 'Add Doctor'}</h2>
+        <button class="close-btn" id="close-form">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label>Name *</label>
+        <input type="text" id="f-name" value="${esc(item.name || '')}" placeholder="Dr. ...">
+        <label>Department</label>
+        <input type="text" id="f-dept" value="${esc(item.department || '')}">
+        <label>Room No</label>
+        <input type="text" id="f-room" value="${esc(item.roomNo || '')}">
+        <label>Floor</label>
+        <input type="text" id="f-floor" value="${esc(item.floor || '')}">
+        <label>Lift</label>
+        <input type="text" id="f-lift" value="${esc(item.lift || '')}">
+        <label>Serial Number(s) (comma separated)</label>
+        <input type="text" id="f-serial" value="${esc((item.serials || []).join(', '))}">
+        <label>Call Time</label>
+        <input type="text" id="f-call" value="${esc(item.callTime || '')}">
+        <label>Chamber Time</label>
+        <input type="text" id="f-chamber" value="${esc(item.chamberTime || '')}">
+        <div style="margin-top:16px; display:flex; gap:8px;">
+          <button class="btn btn-primary" id="save-form">${isEdit ? 'Update' : 'Save'}</button>
+          ${isEdit ? '<button class="btn btn-danger btn-sm" id="delete-form">Delete</button>' : ''}
+        </div>
+      </div>`;
+  } else {
+    modal.innerHTML = `
+      <div class="modal-header">
+        <h2>${isEdit ? 'Edit Test' : 'Add Test'}</h2>
+        <button class="close-btn" id="close-form">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label>Test Name *</label>
+        <input type="text" id="f-name" value="${esc(item.name || '')}">
+        <label>Room No</label>
+        <input type="text" id="f-room" value="${esc(item.roomNo || '')}">
+        <div style="margin-top:16px; display:flex; gap:8px;">
+          <button class="btn btn-primary" id="save-form">${isEdit ? 'Update' : 'Save'}</button>
+          ${isEdit ? '<button class="btn btn-danger btn-sm" id="delete-form">Delete</button>' : ''}
+        </div>
+      </div>`;
+  }
+
+  overlay.classList.remove('hidden');
+  $('#close-form').onclick = () => overlay.classList.add('hidden');
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.classList.add('hidden'); };
+
+  $('#save-form').onclick = async () => {
+    const name = $('#f-name').value.trim();
+    if (!name) return alert('Name is required');
+
+    if (type === 'doctor') {
+      const data = {
+        id: isEdit ? id : undefined,
+        name,
+        department: $('#f-dept').value.trim(),
+        roomNo: $('#f-room').value.trim(),
+        floor: $('#f-floor').value.trim(),
+        lift: $('#f-lift').value.trim(),
+        serials: $('#f-serial').value.split(',').map(s => s.trim()).filter(Boolean),
+        callTime: $('#f-call').value.trim(),
+        chamberTime: $('#f-chamber').value.trim(),
+      };
+      await saveDoctor(data, isEdit);
+    } else {
+      const data = {
+        id: isEdit ? id : undefined,
+        name,
+        roomNo: $('#f-room').value.trim(),
+      };
+      await saveTest(data, isEdit);
+    }
+    overlay.classList.add('hidden');
+  };
+
+  const delBtn = $('#delete-form');
+  if (delBtn) {
+    delBtn.onclick = async () => {
+      if (!confirm('Delete this entry?')) return;
+      if (type === 'doctor') await deleteDoctor(id);
+      else await deleteTest(id);
+      overlay.classList.add('hidden');
+    };
+  }
+
+  const firstInput = modal.querySelector('input');
+  if (firstInput) firstInput.focus();
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#save-form').click(); }
+  });
+}
+
+async function saveDoctor(data, isEdit) {
+  const method = isEdit ? 'PUT' : 'POST';
+  const res = await fetch(API + '/doctors', {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) return alert('Failed to save');
+  await fetchData();
+}
+
+async function saveTest(data, isEdit) {
+  const method = isEdit ? 'PUT' : 'POST';
+  const res = await fetch(API + '/tests', {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) return alert('Failed to save');
+  await fetchData();
+}
+
+async function deleteDoctor(id) {
+  const idx = doctors.findIndex(d => d.id === id);
+  if (idx === -1) return;
+  doctors.splice(idx, 1);
+  const res = await fetch(API + '/doctors', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, _delete: true }),
+  });
+  if (!res.ok) return alert('Failed to delete');
+  await fetchData();
+}
+
+async function deleteTest(id) {
+  const idx = tests.findIndex(t => t.id === id);
+  if (idx === -1) return;
+  tests.splice(idx, 1);
+  const res = await fetch(API + '/tests', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, _delete: true }),
+  });
+  if (!res.ok) return alert('Failed to delete');
+  await fetchData();
+}
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function formatSerials(serials) {
+  if (!serials || serials.length === 0) return '—';
+  return serials.map(s => {
+    if (/^[\d-]+$/.test(s)) {
+      const digits = s.replace(/-/g, '');
+      const display = digits.startsWith('1') ? '0' + s : s;
+      return '<a href="tel:+880' + digits + '" class="detail-tel">📞 ' + esc(display) + '</a>';
+    }
+    return esc(s);
+  }).join('<br>');
+}
+
+function serialBadge(s) {
+  if (/^[\d-]+$/.test(s)) {
+    const digits = s.replace(/-/g, '');
+    const display = digits.startsWith('1') ? '0' + s : s;
+    return '<a href="tel:+880' + digits + '" class="badge badge-serial" onclick="event.stopPropagation()">📞 ' + esc(display) + '</a>';
+  }
+  return '<span class="badge badge-serial">' + esc(s) + '</span>';
+}
+
+// Tab switching
+$$('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    activeTab = tab.dataset.tab;
+    $$('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    $('#view-doctors').classList.toggle('hidden', activeTab !== 'doctors');
+    $('#view-tests').classList.toggle('hidden', activeTab !== 'tests');
+    if (activeTab === 'doctors') { $('#doc-search').value = ''; $('#doc-search').focus(); }
+    else { $('#test-search').value = ''; $('#test-search').focus(); }
+    render();
+  });
+});
+
+// Search inputs
+$('#doc-search').addEventListener('input', renderDoctors);
+$('#test-search').addEventListener('input', renderTests);
+
+// FAB button
+$('#fab-add').addEventListener('click', () => showForm(activeTab === 'doctors' ? 'doctor' : 'test'));
+
+// Keyboard: Escape closes modals
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    $('#detail-overlay').classList.add('hidden');
+    $('#form-overlay').classList.add('hidden');
+  }
+});
+
+// Init
+fetchData();
+</script>
+</body>
+</html>

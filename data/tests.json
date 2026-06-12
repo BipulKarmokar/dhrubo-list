@@ -1,0 +1,97 @@
+[
+  {
+    "id": "test-1",
+    "roomNo": "222",
+    "name": "Blood/Urine"
+  },
+  {
+    "id": "test-2",
+    "roomNo": "223",
+    "name": "Blood/Urine"
+  },
+  {
+    "id": "test-3",
+    "roomNo": "231",
+    "name": "NCS/EMG"
+  },
+  {
+    "id": "test-4",
+    "roomNo": "233",
+    "name": "USG"
+  },
+  {
+    "id": "test-5",
+    "roomNo": "235",
+    "name": "EEG"
+  },
+  {
+    "id": "test-6",
+    "roomNo": "237/238",
+    "name": "ECG"
+  },
+  {
+    "id": "test-7",
+    "roomNo": "242",
+    "name": "ETT"
+  },
+  {
+    "id": "test-8",
+    "roomNo": "311",
+    "name": "ECG"
+  },
+  {
+    "id": "test-9",
+    "roomNo": "319/320/322",
+    "name": "X-Ray"
+  },
+  {
+    "id": "test-10",
+    "roomNo": "324",
+    "name": "USG"
+  },
+  {
+    "id": "test-11",
+    "roomNo": "328",
+    "name": "CT-Scan"
+  },
+  {
+    "id": "test-12",
+    "roomNo": "329",
+    "name": "MRI"
+  },
+  {
+    "id": "test-13",
+    "roomNo": "406",
+    "name": "Blood Bank"
+  },
+  {
+    "id": "test-14",
+    "roomNo": "412",
+    "name": "Uroflometry"
+  },
+  {
+    "id": "test-15",
+    "roomNo": "418",
+    "name": "Endoscope"
+  },
+  {
+    "id": "test-16",
+    "roomNo": "422",
+    "name": "Blood/Urine"
+  },
+  {
+    "id": "test-17",
+    "roomNo": "443",
+    "name": "Kidney Dylysis"
+  },
+  {
+    "id": "test-18",
+    "roomNo": "1402",
+    "name": "USG/Echo/ETT/ECG"
+  },
+  {
+    "id": "test-19",
+    "roomNo": "1406",
+    "name": "Spirometry"
+  }
+]
